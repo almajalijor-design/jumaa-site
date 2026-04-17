@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>جمعة مباركة</title>
+
+<style>
+  body {
+    margin: 0;
+    font-family: "Tahoma", Arial;
+    background: linear-gradient(to bottom, #1e3c72, #2a5298);
+    overflow: hidden;
+    color: white;
+    text-align: center;
+  }
+
+  #popup {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.85);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+  }
+
+  h1 {
+    font-size: 60px;
+    margin: 10px;
+  }
+
+  h2 {
+    font-size: 30px;
+    color: gold;
+  }
+
+  button {
+    margin-top: 20px;
+    padding: 10px 25px;
+    font-size: 18px;
+    background: gold;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+
+  /* صور العصافير */
+  .bird {
+    position: absolute;
+    width: 80px;
+    animation: fly 10s linear infinite;
+  }
+
+  .bird:nth-child(1) { top: 10%; left: -100px; animation-delay: 0s; }
+  .bird:nth-child(2) { top: 30%; left: -150px; animation-delay: 3s; }
+  .bird:nth-child(3) { top: 60%; left: -200px; animation-delay: 6s; }
+
+  @keyframes fly {
+    from { transform: translateX(0); }
+    to { transform: translateX(120vw); }
+  }
+</style>
+
+</head>
+<body>
+
+<!-- صوت -->
+<audio id="sound" loop>
+  <source src="https://www.soundjay.com/nature/birds-1.mp3" type="audio/mpeg">
+</audio>
+
+<div id="popup">
+  <h1>🌙 جمعة مباركة 🌙</h1>
+  <h2>حمزه المجالي</h2>
+  <button onclick="startSite()">دخول</button>
+</div>
+
+<!-- صور عصافير -->
+<img class="bird" src="https://cdn-icons-png.flaticon.com/512/616/616490.png">
+<img class="bird" src="https://cdn-icons-png.flaticon.com/512/616/616490.png">
+<img class="bird" src="https://cdn-icons-png.flaticon.com/512/616/616490.png">
+
+<script>
+  const today = new Date().getDay();
+
+  if (today === 5) {
+    document.getElementById("popup").style.display = "flex";
+  }
+
+  function startSite() {
+    document.getElementById("popup").style.display = "none";
+    document.getElementById("sound").play();
+  }
+</script>
+
+</body>
+</html>
